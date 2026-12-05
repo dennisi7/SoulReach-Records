@@ -69,9 +69,10 @@ export function AdminRecords({ initialRecords }: { initialRecords: AdminRecord[]
   }), [decision, records, search, status]);
 
   function exportCsv() {
-    const rows = ["Name,Decision,Date reached,Evangelism area,Follow-up", ...filtered.map((record) =>
-      [record.name, record.decision, record.date, record.location, record.status].map((value) => {
-        const safeValue = /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/u.test(value) ? "'" + value : value;
+    const rows = ["Name,Phone,Date reached,Evangelism area,Hostel,Baptism,Follow-up", ...filtered.map((record) =>
+      [record.name, record.phone, record.date, record.location, record.hostel, record.baptism, record.status].map((value) => {
+        const text = value ?? "";
+        const safeValue = /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/u.test(text) ? "'" + text : text;
         return '"' + safeValue.replaceAll('"', '""') + '"';
       }).join(","))];
     const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
